@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tênis Orlândia</title><meta name="theme-color" content="#07142e"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23d4f53c'/%3E%3Cpath d='M6 7c10 6 10 20 0 26M34 7c-10 6-10 20 0 26' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fa;--card:#fff;--tx:#0b1830;--mu:#5d6c87;--l:#e1e8f3;--q:#0a66d6;--b:#d4f53c;--n:#07142e;--g:linear-gradient(150deg,#0e3f86,#07142e);--s:0 10px 30px -14px #0b1c3345;--d:'Barlow Condensed','Arial Narrow',sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#050b17;--card:#0e182e;--tx:#edf3ff;--mu:#8fa1c2;--l:#1d2b49;--q:#4cbcff;--s:0 12px 30px -14px #000c;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font:500 15.5px/1.45 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:640px;margin:auto;padding:14px 14px 130px}
+header{padding:28px 20px;text-align:center;color:#fff;background:var(--g)}header svg{display:none}body[data-pg=home] header,body[data-pg=page] header,body[data-pg=login] header{display:none}
+h1,h2,h3{margin:0;font-family:var(--d);font-style:italic;font-weight:800;line-height:1;text-transform:uppercase}h1 span{color:var(--b)}h2{font-size:2rem}
+h3{display:flex;align-items:center;gap:12px;margin:28px 2px 12px;font-size:1.4rem}h3::before{content:"";width:6px;height:19px;background:var(--b);box-shadow:5px 0 0 var(--q);transform:skewX(-14deg)}
+.anel b,.resumo b,.chip b,.carteira strong,.placar b,.tempo,.dia b,.valor,.delta,.podio>div>div,.r>span+b,.foto{font-family:var(--d);font-style:italic;font-weight:800}
+input,select,textarea,button{font:inherit;max-width:100%;min-height:50px;margin:4px 0;padding:12px 18px;border:1.5px solid var(--l);border-radius:99px;background:var(--card);color:var(--tx)}textarea{border-radius:22px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--q);box-shadow:0 0 0 4px #1479ff26}
+button{cursor:pointer;font-weight:800;transition:transform .15s,box-shadow .2s,background .2s}button:active{transform:scale(.95)}:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+button.p{border-color:var(--b);background:var(--b);color:var(--n);box-shadow:0 10px 22px -10px #8fb000}.nao{color:#e0364a;border-color:#e0364a55}
+.grande,.larga{width:100%}.grande{margin-top:12px}[hidden]{display:none!important}form{display:grid;gap:6px}label{display:grid;font-weight:800}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+section{animation:e .3s ease}small,.info{color:var(--mu)}.info{margin:12px 4px}
+.r,.treino,.pedido,.aviso,.aneis,.quadro,#f:only-child{background:var(--card);border:1px solid var(--l);border-radius:24px;box-shadow:var(--s)}
+.r,.treino,.pedido{margin:9px 0;padding:14px;animation:e .35s ease backwards}
+.r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.r>span:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.r>span+b{font-size:1.6rem}
+.pedido{border:2px solid var(--q)}.aviso{padding:14px 16px;border-left:6px solid var(--q)}.quadro{padding:12px}
+.alerta{margin:12px 0;padding:14px;border-left:6px solid #f59e0b;border-radius:22px;background:#f59e0b1f}
+.av{display:inline-grid;place-items:center;width:40px;height:40px;margin-right:10px;border-radius:50%;background:var(--l);font-weight:800;vertical-align:middle}img.av,img.foto{object-fit:cover}
+.barra{height:7px;margin-top:10px;overflow:hidden;border-radius:9px;background:var(--l)}.barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--q),#a4d416);animation:enche .8s ease}
+.topo,.heroi{position:relative;overflow:hidden;color:#fff;box-shadow:0 22px 40px -22px #07142e}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:18px 16px;border-radius:30px;background:var(--g)}
+.topo::after{content:"";position:absolute;right:-36px;bottom:-60px;width:150px;height:150px;border:22px solid #d4f53c1c;border-radius:50%}
+.topo button{display:grid;place-items:center;width:48px;min-height:48px;margin:0;padding:0;border-color:#ffffff30;background:#ffffff18;color:#fff}
+.topo>div{flex:1;display:grid;min-width:0;overflow-wrap:anywhere}.topo small{color:#b9cdf2}.topo>i{z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:18px;background:var(--b);color:var(--n);transform:rotate(-6deg)}
+.heroi{--c:#1479ff;padding:20px;border-radius:34px;background:radial-gradient(100% 80% at 100% 0,var(--c),#0000 72%),var(--g)}.heroi.professor{--c:#0a9d80}.heroi.admin{--c:#7a4df0}
+.heroi::before{content:"";position:absolute;right:-50px;top:44px;width:230px;height:140px;border:2px solid #ffffff2b;transform:perspective(300px) rotateX(46deg) rotate(-14deg);background:linear-gradient(#ffffff2b,#ffffff2b) center/2px 100% no-repeat,linear-gradient(#ffffff2b,#ffffff2b) center/100% 2px no-repeat}
+.heroi>div{position:relative}.topinho{display:flex;justify-content:space-between;font:italic 800 15px var(--d);letter-spacing:.14em;color:var(--b)}
+.quem{display:flex;align-items:center;gap:16px;margin:22px 0}.quem div{display:grid;justify-items:start;min-width:0;overflow-wrap:anywhere}.quem small{color:#cfe0ff}.quem h2{font-size:2.35rem}.quem div b{margin-top:8px;padding:3px 12px;border-radius:99px;background:var(--c);font-size:12px}
+.foto{display:grid;flex:none;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--c,#1479ff);color:#fff;font-size:2.4rem;box-shadow:0 0 0 3px var(--b),0 12px 24px #0007}
+.troca{position:relative;flex:none;min-height:0;margin:0;padding:0;border:0;background:none}.troca::after{content:"+";position:absolute;right:-5px;bottom:-3px;width:25px;height:25px;border-radius:50%;background:var(--b);color:var(--n);font:800 18px/25px Manrope,sans-serif}
+.chips2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.chip{display:grid;justify-items:center;padding:10px 4px;border:1px solid #ffffff26;border-radius:20px;background:#ffffff14}.chip b{font-size:2.1rem;line-height:1;color:var(--b)}.chip small{color:#cfe0ff}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grade button{position:relative;display:grid;justify-items:center;align-content:center;gap:9px;min-height:112px;margin:0;padding:12px 4px;border-radius:28px;box-shadow:var(--s);animation:e .4s ease both;overflow-wrap:anywhere}
+.grade i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--g);color:var(--b)}.grade b{font-size:12px;line-height:1.25}
+.grade em{position:absolute;top:8px;right:10px;min-width:24px;border-radius:99px;background:#e0364a;color:#fff;font:800 13px/24px Manrope,sans-serif}
+.grade:has(>:nth-child(5):last-child)>:first-child{grid-column:span 2}.grade:has(>:nth-child(7):last-child)>:first-child{grid-column:1/-1}
+.grade:has(>:nth-child(5):last-child)>:first-child,.grade:has(>:nth-child(7):last-child)>:first-child{grid-auto-flow:column;justify-content:center;align-items:center;gap:14px;border-color:var(--b);background:var(--b);color:var(--n)}
+.grade:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}.grade:has(>:only-child){grid-template-columns:1fr}
+.aneis{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 6px;text-align:center}.anel{display:grid;place-items:center;width:86px;height:86px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(closest-side,var(--card) 78%,#0000 80%),conic-gradient(var(--c) calc(var(--p)*1%),var(--l) 0)}.anel b{font-size:1.9rem}
+.treino{display:flex;align-items:center;gap:12px}.treino>div:nth-child(2){flex:1;min-width:0}.prox{border:2px solid var(--q)}
+.dia{display:grid;justify-items:center;min-width:66px;padding:8px;border-radius:20px;background:var(--g);color:#fff}.dia b{font-size:2.3rem;line-height:1;color:var(--b)}
+.vai{display:flex;gap:6px;margin-top:8px}.vai button{flex:1;min-height:42px;padding:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.chips button{flex:none;min-height:42px;padding:8px 18px}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px;margin:14px 0;text-align:center}.podio>div{min-width:0;overflow-wrap:anywhere}.podio b{display:block;margin:6px 0;font-size:13px}.podio .av{width:60px;height:60px;margin:0;border:3px solid var(--b);font-size:1.4rem}
+.podio>div>div{display:grid;align-content:center;height:80px;border-radius:22px 22px 10px 10px;background:#cbd5e1;color:var(--n);font-size:2.2rem;line-height:1;transform-origin:bottom;animation:sobe .6s ease}.podio .d1>div{height:116px;background:var(--b)}.podio .d3>div{height:66px;background:#e0a26c}.podio small{color:var(--n);font-size:15px}
+.resumo{display:flex;gap:10px;margin:10px 0}.resumo div{flex:1;padding:12px;border-radius:24px;background:var(--g);color:#cfe0ff;text-align:center}.resumo b{display:block;font-size:2.7rem;line-height:1;color:var(--b)}
+input[type=checkbox]{appearance:none;display:grid;place-items:center;width:34px;height:34px;min-height:34px;margin:0;padding:0;border:2px solid var(--l);border-radius:50%;cursor:pointer}input[type=checkbox]:checked{border-color:var(--b);background:var(--b)}input[type=checkbox]:checked::after{content:"";width:8px;height:15px;border:solid var(--n);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.marca{cursor:pointer}.marca input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.marca span{display:block;width:114px;padding:10px 0;border-radius:99px;background:#e0364a1f;color:#e0364a;text-align:center;font-size:14px;font-weight:800;transition:.25s}.marca span::after{content:"Faltou"}.marca input:checked+span{background:var(--b);color:var(--n)}.marca input:checked+span::after{content:"Presente"}.marca input:focus-visible+span{outline:3px solid var(--q)}
+#sim{border-color:var(--b);background:var(--b);color:var(--n)}#nao{color:#e0364a;border-color:#e0364a66}
+input[type=range]{appearance:none;flex-basis:100%;height:10px;min-height:10px;margin:8px 0 4px;padding:0;border:0;background:var(--l);touch-action:pan-y}input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border:4px solid var(--n);border-radius:50%;background:var(--b)}
+svg.radar{display:block;width:100%;height:auto;stroke-width:1}.radar polygon{fill:none;stroke:var(--l)}.radar .area{fill:#1479ff38;stroke:var(--q);stroke-width:2.5}.radar text{fill:var(--tx);stroke:none;font:800 12px Manrope,sans-serif;text-anchor:middle;dominant-baseline:middle}
+.valor{min-width:46px;padding:0 10px;border-radius:99px;background:var(--n);color:var(--b);text-align:center;font-size:1.5rem}.delta{padding:2px 14px;border-radius:99px;font-size:1.3rem}.mais{background:var(--b);color:var(--n)}.menos{background:#e0364a22;color:#e0364a}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags em,.selo{padding:2px 10px;border-radius:99px;background:var(--l);font-style:normal;font-size:12px;font-weight:800}.selo{background:#f59e0b;color:#1f1300}
+.placar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.placar button,.tempo{display:grid;padding:28px 4px;border:0;border-radius:30px;background:var(--g);color:#fff}.placar b{font-size:6.5rem;line-height:1;color:var(--b)}.placar small{color:#cfe0ff}.tempo{margin:10px 0;text-align:center;font-size:6rem;line-height:1;color:var(--b);font-variant-numeric:tabular-nums}
+.carteira{display:grid;justify-items:center;gap:8px;padding:24px 16px;border:2px solid var(--b);border-radius:34px;background:radial-gradient(80% 60% at 100% 0,#1479ff,#0000),var(--g);color:#fff;text-align:center;overflow-wrap:anywhere}.carteira small{color:#cfe0ff;letter-spacing:.12em;font-weight:800}.carteira .foto{width:128px;height:128px;font-size:4rem}.carteira>b{padding:3px 16px;border-radius:99px;background:var(--b);color:var(--n)}.carteira>div{display:flex;width:100%;margin-top:10px}.carteira>div span{flex:1;font-size:12px}.carteira strong{display:block;font-size:2.4rem;line-height:1;color:var(--b)}
+.esq{height:76px;margin:10px 0;border-radius:24px;background:linear-gradient(90deg,var(--l),var(--card),var(--l)) 0 0/300% 100%;animation:brilho 1.2s linear infinite}
+.vazio{padding:28px 16px;border:2px dashed var(--l);border-radius:28px;color:var(--mu);text-align:center}.vazio::before{content:"";display:block;width:42px;height:42px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at -25% 50%,#0000 21px,#fff 22px 24px,#0000 25px),radial-gradient(circle at 125% 50%,#0000 21px,#fff 22px 24px,#0000 25px),var(--b)}
+body[data-pg=login]{background:radial-gradient(90% 55% at 100% 0,#1479ff,#0000 65%),linear-gradient(170deg,#07142e,#0b2f66) fixed}body[data-pg=login] main{display:grid;align-content:center;max-width:440px;min-height:100vh;padding:24px 18px}
+.entrada{margin-bottom:22px;color:#fff;text-align:center}.bola{width:74px;height:74px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at -25% 50%,#0000 38px,#fff 39px 43px,#0000 44px),radial-gradient(circle at 125% 50%,#0000 38px,#fff 39px 43px,#0000 44px),var(--b);box-shadow:0 0 44px #d4f53c77;animation:pula 1.6s ease-in-out infinite alternate}.entrada h2{margin-top:20px;font-size:1.7rem}.entrada h2 span{display:block;font-size:4.2rem;color:var(--b)}.entrada p{margin:8px 0;color:#cfe0ff}
+body[data-pg=login] #f{gap:8px;padding:18px;border-radius:34px;background:var(--card);box-shadow:0 30px 60px #0007}.abas{display:flex;gap:4px;margin-bottom:6px;padding:4px;border-radius:99px;background:var(--l)}.abas button{flex:1;min-height:44px;margin:0;border:0;background:none}.abas .on{background:var(--n);color:var(--b)}#ver{justify-self:end;min-height:34px;margin:0;padding:4px 10px;border:0;background:none;color:var(--q);font-size:13px}
+nav{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;max-width:500px;margin:auto;padding:6px;border:1px solid #ffffff1f;border-radius:99px;background:#07142ef5;box-shadow:0 18px 34px -12px #000b}
+nav button{display:grid;flex:1;justify-items:center;min-height:50px;margin:0;padding:6px 0;border:0;background:none;color:#9fb3d9}nav small{font-size:10.5px;color:inherit}nav .on{background:#ffffff14;color:var(--b)}
+nav button.fab{flex:none;align-content:center;width:68px;height:68px;margin:-34px 6px 0;border:5px solid var(--bg);border-radius:50%;background:var(--b);color:var(--n)}nav .fab small{display:none}nav .fab svg{width:28px;height:28px}
+.toast{position:fixed;z-index:9;left:16px;right:16px;bottom:108px;max-width:460px;margin:auto;padding:14px;border:2px solid var(--b);border-radius:99px;background:var(--n);color:#fff;text-align:center;font-weight:800;animation:e .25s ease}
+@keyframes e{from{opacity:0;transform:translateY(12px)}}@keyframes enche{from{width:0}}@keyframes sobe{from{transform:scaleY(.2)}}@keyframes brilho{to{background-position:-300% 0}}@keyframes pula{to{transform:translateY(-10px) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><svg viewBox="0 0 190 100" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M5 100L60 30h90l35 70M28 100l45-70M162 100l-24-70M45 52h119M105 52v48"/><circle cx="140" cy="22" r="9"/></svg><h1>Projeto Tênis <span>Orlândia</span></h1></header><main id="app">Carregando…</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// PREENCHA com os dados do seu projeto Supabase
+const URL_ = 'https://zblggcxryrlrtjsatqhv.supabase.co', KEY = 'sb_publishable_Df6SSz8ZLrz9rOocw72eaA_48O2Mqy1';
+const app = document.getElementById('app');
+let db, eu, aba;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const hoje = () => new Date().toLocaleDateString('sv');
+const q = async p => { const {data, error} = await p; if (error) { alert('Não deu certo: ' + error.message); throw error; } return data; };
+const todos = (t, o) => q(o ? db.from(t).select().order(o) : db.from(t).select());
+const linha = (a, b='') => `<div class="r"><span>${a}</span><span>${b}</span></div>`;
+
+async function iniciar() {
+  if (URL_.startsWith('COLE')) return app.textContent = 'Falta colar a URL e a chave do Supabase no arquivo.';
+  db = supabase.createClient(URL_, KEY);
+  const {data:{session}} = await db.auth.getSession();
+  if (!session) return login();
+  eu = await q(db.from('perfis').select().eq('id', session.user.id).maybeSingle());
+  if (!eu) return sair();
+  if (!eu.ativo) { document.body.dataset.pg = ''; app.innerHTML = '<p>Cadastro recebido. Aguarde o administrador liberar seu acesso.</p><button class="p" onclick="location.reload()">Atualizar</button> <button id="s">Sair</button>'; s.onclick = sair; return; }
+  document.body.className = eu.papel;
+  abrir(rota());
+}
+function login() {
+  document.body.dataset.pg = 'login';
+  app.innerHTML = `<div class="entrada"><div class="bola"></div><h2>Projeto Tênis<span>Orlândia</span></h2><p>Treine, evolua e acompanhe seu jogo.</p></div>
+  <form id="f"><div class="abas"><button type="button" class="on" data-m="entrar">Entrar</button><button type="button" data-m="criar">Criar conta</button></div>
+  <input id="nome" placeholder="Nome e sobrenome" autocomplete="username" required><input id="se" type="password" placeholder="Senha (mínimo 8)" minlength="8" autocomplete="current-password" required>
+  <button type="button" id="ver">Mostrar senha</button><button class="p" id="go" value="entrar">Entrar em quadra</button></form>`;
+  f.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+    f.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b));
+    go.value = b.dataset.m; go.textContent = b.dataset.m === 'criar' ? 'Pedir meu acesso' : 'Entrar em quadra';
+  });
+  ver.onclick = () => { const t = se.type === 'password'; se.type = t ? 'text' : 'password'; ver.textContent = t ? 'Esconder senha' : 'Mostrar senha'; };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const n = nome.value.trim(), senha = se.value;
+    const slug = n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');
+    if (e.submitter.value === 'criar') {
+      const r = await q(db.functions.invoke('cadastro', {body:{nome:n, senha}}));
+      if (r.erro) return alert(r.erro);
+    }
+    const {error} = await db.auth.signInWithPassword({email: slug + '@tenisorlandia.invalid', password: senha});
+    if (error) return alert('Nome ou senha incorretos.');
+    iniciar();
+  };
+}
+async function sair() { await db.auth.signOut(); location.reload(); }
+
+const tema = t => { document.documentElement.dataset.theme = t; try { localStorage.modo = t; } catch {} };
+let salvo; try { salvo = localStorage.modo; } catch {}
+document.documentElement.dataset.theme = salvo || 'light';
+const ir = a => location.hash = encodeURIComponent(a);
+const rota = () => decodeURIComponent(location.hash.slice(1)) || 'Início';
+window.onhashchange = () => eu?.ativo && abrir(rota());
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONE = {Carteirinha:'M3 5h18v14H3zM8 9a2 2 0 100 4 2 2 0 000-4zM5 16c1-3 5-3 6 0M14 10h4M14 14h4','Turma':'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M19 15c2 1 3 3 3 6','Sorteio':'M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3','Cronômetro':'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M9 2h6','Início':'M3 11l9-8 9 8M5 10v10h14V10','Ranking':'M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v6M8 20h8',
+  'Atividades':'M12 3a9 9 0 100 18 9 9 0 000-18zM5 6c4 3 4 9 0 12M19 6c-4 3-4 9 0 12','Avisos':'M4 10v4h3l9 5V5L7 10zM19 9v6','Comportamento':'M12 3l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z',
+  'Agenda':'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','Partidas':'M8 21l4-7 4 7M12 3a6 6 0 100 12 6 6 0 000-12z','Placar':'M3 5h18v14H3zM12 5v14M7 10v4M17 10v4',
+  'Meu desempenho':'M4 20h16M6 17v-5M12 17V5M18 17V9','Chamada':'M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2','Professor':'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  'Admin':'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4','Configurações':'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4'};
+const SOBRE = {Carteirinha:'Seu cartão de atleta',Turma:'Como está cada aluno',Sorteio:'Monte os jogos do dia','Cronômetro':'Tempo dos exercícios',Ranking:'Os melhores golpes',Atividades:'Treinos para fazer',Avisos:'Recados do projeto',Comportamento:'Pontos e posição',Agenda:'Dias e horários',Partidas:'Jogos e vitórias',Placar:'Marque o jogo',
+  'Meu desempenho':'Notas e presença',Chamada:'Presença da turma',Professor:'Notas dos golpes',Admin:'Pessoas e acessos','Configurações':'Sua conta e tema'};
+window.alert = m => { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); };
+function menu() {
+  const m = ['Ranking','Atividades','Avisos','Comportamento','Agenda','Partidas','Placar', ...(eu.papel === 'aluno' ? ['Meu desempenho','Carteirinha'] : ['Chamada','Professor','Turma','Sorteio','Cronômetro']), ...(eu.papel === 'admin' ? ['Admin'] : []), 'Configurações'];
+  return m.map(x => [x, svg(ICONE[x])]);
+}
+async function abrir(a) {
+  const equipe = eu.papel !== 'aluno';
+  if (a !== 'Início' && !menu().some(x => x[0] === a)) a = 'Início';
+  aba = a;
+  document.body.dataset.pg = a === 'Início' ? 'home' : 'page';
+  scrollTo(0, 0);
+  const nomes = {Turma:'Relatório da turma', Sorteio:'Sortear duplas', Admin:'Central do admin', Professor:'Avaliação dos golpes'};
+  app.innerHTML = (a === 'Início' ? '' : `<div class="topo"><button onclick="ir('Início')" aria-label="Voltar para a Central">${svg('M15 5l-7 7 7 7')}</button><div><h2>${nomes[a] || a}</h2><small>${SOBRE[a] || ''}</small></div><i>${svg(ICONE[a])}</i></div>`) + '<section id="c"><div class="esq"></div><div class="esq"></div><div class="esq"></div></section>' +
+    `<nav>${['Início','Ranking', eu.papel === 'aluno' ? 'Carteirinha' : 'Chamada','Agenda','Configurações'].map((x,k) => `<button class="${k === 2 ? 'fab' : ''} ${x === a ? 'on' : ''}" aria-label="${x}" onclick="ir('${x}')">${svg(ICONE[x])}<small>${x === 'Configurações' ? 'Ajustes' : x}</small></button>`).join('')}</nav>`;
+  const tela = document.getElementById('c');
+  await telas[a](tela, equipe);
+  anima(tela);
+  if (aba === a && ['Turma','Sorteio','Admin','Chamada'].includes(a)) busca(document.getElementById('c'));
+}
+const anima = c => {
+  c.querySelectorAll('.grade button,.r,.treino,.pedido').forEach((e,i) => e.style.animationDelay = Math.min(i, 12) * 35 + 'ms');
+  c.querySelectorAll('p:not([class])').forEach(p => /^(Nenhum|Nada|Ainda|Sem )/.test(p.textContent) && (p.className = 'vazio'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  c.querySelectorAll('.anel b,.chip b,.carteira strong,.resumo b:not([id])').forEach(e => {
+    const m = e.textContent.match(/^(\d+)(%?)$/); if (!m) return;
+    let i = 0; const passo = () => { e.textContent = Math.round(m[1] * ++i / 24) + m[2]; if (i < 24) requestAnimationFrame(passo); }; passo();
+  });
+};
+const radar = (gs, val) => {
+  if (gs.length < 3) return '';
+  const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / gs.length; return [(170 + Math.cos(a) * r).toFixed(1), (135 + Math.sin(a) * r).toFixed(1)]; };
+  const poli = f => gs.map((g,i) => pt(i, f(g))).join(' ');
+  return `<svg class="radar" viewBox="0 0 340 270" role="img" aria-label="Gráfico das notas por golpe">${[25,50,75,100].map(k => `<polygon points="${poli(() => k)}"/>`).join('')}<polygon class="area" points="${poli(g => (+val(g) || 0) * 10)}"/>${gs.map((g,i) => { const [x,y] = pt(i, 122); return `<text x="${x}" y="${y}">${esc(g.nome)}</text>`; }).join('')}</svg>`;
+};
+const busca = c => {
+  const rs = [...c.querySelectorAll('.r')];
+  if (rs.length < 6) return;
+  const i = document.createElement('input'); i.type = 'search'; i.placeholder = 'Buscar pelo nome'; i.className = 'larga'; rs[0].before(i);
+  i.oninput = () => rs.forEach(r => r.hidden = !r.firstElementChild.textContent.toLowerCase().includes(i.value.toLowerCase()));
+};
+const avatar = (p, cls='av') => p?.foto ? `<img class="${cls}" src="${esc(p.foto)}" alt="">` : `<span class="${cls}">${esc(p?.nome?.[0] ?? '?')}</span>`;
+function escolherFoto() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+  i.onchange = async () => {
+    try {
+      const b = await createImageBitmap(i.files[0]), s = Math.min(b.width, b.height), cv = document.createElement('canvas');
+      cv.width = cv.height = 240; cv.getContext('2d').drawImage(b, (b.width-s)/2, (b.height-s)/2, s, s, 0, 0, 240, 240);
+      const img = cv.toDataURL('image/jpeg', .8);
+      await q(db.rpc('salvar_foto', {img})); eu.foto = img; await abrir(aba); alert('Foto salva');
+    } catch { alert('Não consegui usar essa imagem.'); }
+  };
+  i.click();
+}
+const alunos = async () => (await todos('perfis','nome')).filter(p => p.papel === 'aluno' && p.ativo);
+
+async function mural(c, equipe, tipo) {
+  const [lista, fs] = await Promise.all([q(db.from('atividades').select().eq('tipo',tipo).order('id',{ascending:false})), todos('feitas')]);
+  c.innerHTML = (equipe ? '<form id="f"><input id="t" placeholder="Título" required><textarea id="d" placeholder="Detalhes"></textarea><button class="p">Publicar</button></form>' : '') +
+    (lista.map(x => linha(`<b>${esc(x.titulo)}</b><br>${esc(x.descricao)}`, equipe ? `${tipo === 'atividade' ? fs.filter(y => y.atividade_id === x.id).length + ' fizeram ' : ''}<button class="nao" data-x="${x.id}">Apagar</button>`
+      : tipo === 'atividade' ? (fs.some(y => y.atividade_id === x.id) ? 'Feita' : `<button data-ok="${x.id}">Fiz</button>`) : '')).join('') || '<p>Nada por aqui ainda.</p>');
+  if (equipe) f.onsubmit = async e => { e.preventDefault(); await q(db.from('atividades').insert({titulo:t.value, descricao:d.value, tipo})); abrir(aba); };
+  c.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (confirm('Apagar?')) { await q(db.from('atividades').delete().eq('id', b.dataset.x)); abrir(aba); } });
+  c.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => { await q(db.from('feitas').insert({atividade_id:+b.dataset.ok})); abrir(aba); });
+}
+const telas = {
+  async Ranking(c) {
+    const [al, gs, ns] = await Promise.all([alunos(), todos('golpes','id'), todos('notas')]);
+    c.innerHTML = `<div class="chips">${[{id:'',nome:'Geral'}, ...gs].map(g => `<button data-g="${g.id}">${esc(g.nome)}</button>`).join('')}</div><div id="l"></div>`;
+    const mostrar = id => {
+      c.querySelectorAll('[data-g]').forEach(b => b.className = b.dataset.g === id ? 'p' : '');
+      const rk = al.map(a => {
+        const v = ns.filter(n => n.aluno_id === a.id && (!id || n.golpe_id == id)).map(n => +n.nota);
+        return {nome:a.nome, foto:a.foto, m:v.length ? v.reduce((x,y) => x+y) / v.length : null};
+      }).filter(x => x.m !== null).sort((x,y) => y.m - x.m);
+      const top = rk.length >= 3;
+      l.innerHTML = (top ? `<div class="podio">${[1,0,2].map(i => `<div class="d${i+1}">${avatar(rk[i])}<b>${esc(rk[i].nome)}</b><div>${i+1}º<small>${rk[i].m.toFixed(1)}</small></div></div>`).join('')}</div>` : '') +
+        rk.slice(top ? 3 : 0).map((x,i) => linha(`<span class="av">${i + (top ? 4 : 1)}</span><b>${esc(x.nome)}</b><div class="barra"><i style="width:${x.m*10}%"></i></div>`, `<b>${x.m.toFixed(1)}</b>`)).join('') || '<p>Ainda sem notas.</p>';
+    };
+    c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => mostrar(b.dataset.g));
+    mostrar('');
+  },
+  async 'Início'(c) {
+    const [av, al, ps] = await Promise.all([q(db.from('atividades').select().eq('tipo','aviso').order('id',{ascending:false}).limit(1)), alunos(), todos('perfis')]);
+    const n = ps.filter(p => !p.ativo && !p.analisado).length;
+    const prox = (await q(db.from('treinos').select().gte('data', hoje()).order('data').order('hora').limit(1)))[0];
+    const tem = menu().map(x => x[0]), rotulo = {Professor:'Avaliação', Turma:'Relatório', Admin:'Central admin'};
+    const blocos = [['Ferramentas do professor',['Chamada','Professor','Turma','Sorteio','Cronômetro']], ['Projeto',['Ranking','Comportamento','Atividades','Avisos','Agenda','Partidas','Placar','Meu desempenho','Carteirinha']], ['Gestão e conta',['Admin','Configurações']]]
+      .map(([t,l]) => [t, l.filter(x => tem.includes(x))]).filter(g => g[1].length)
+      .map(([t,l]) => `<h3>${t}</h3><div class="grade">${l.map(x => `<button onclick="ir('${x}')"><i>${svg(ICONE[x])}</i><b>${rotulo[x] || x}</b>${x === 'Admin' && n ? `<em>${n}</em>` : ''}</button>`).join('')}</div>`).join('');
+    const treino = prox ? `<h3>Próximo treino</h3><div class="treino prox" onclick="ir('Agenda')"><div class="dia"><b>${prox.data.slice(8)}</b>${new Date(prox.data+'T12:00').toLocaleDateString('pt-BR',{month:'short'})}</div><div><b>${prox.hora.slice(0,5)}</b><br>${esc(prox.local) || 'Local a definir'}<br><small>${esc(prox.descricao)}</small>${eu.papel === 'aluno' ? '<br><b>Toque para confirmar presença</b>' : ''}</div></div>` : '';
+    c.innerHTML = `<div class="heroi ${eu.papel}"><div class="topinho"><span>PROJETO TÊNIS</span><span>ORLÂNDIA</span></div>
+    <div class="quem"><button class="troca" onclick="escolherFoto()" aria-label="Trocar foto de perfil">${avatar(eu,'foto')}</button><div><small>${new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite'},</small><h2>${esc(eu.nome)}</h2><b>${{aluno:'Área do aluno', professor:'Área do professor', admin:'Central do administrador'}[eu.papel]}</b></div></div>
+    <div class="chips2"><div class="chip"><b>${al.length}</b><small>${al.length === 1 ? 'aluno' : 'alunos'}</small></div><div class="chip"><b>${prox ? prox.hora.slice(0,5) : '–'}</b><small>${prox ? 'treino ' + prox.data.slice(8) + '/' + prox.data.slice(5,7) : 'sem treino'}</small></div>${eu.papel === 'admin' ? `<div class="chip"><b>${n}</b><small>pedidos</small></div>` : ''}</div></div>${av[0] ? `<p class="aviso"><b>${esc(av[0].titulo)}</b> ${esc(av[0].descricao)}</p>` : ''}
+    <div id="meu"></div>${treino}${eu.papel !== 'aluno' ? `<button class="p grande" onclick="ir('Chamada')">Fazer a chamada de hoje</button>` : ''}${blocos}`;
+    if (eu.papel !== 'aluno') return;
+    const [rk, pr, ns, pt] = await Promise.all([q(db.rpc('ranking_comportamento')), q(db.from('presencas').select().eq('aluno_id', eu.id)), q(db.from('notas').select().eq('aluno_id', eu.id)),
+      q(db.from('pontos').select().eq('aluno_id', eu.id).lt('valor', 0).order('id',{ascending:false}).limit(1))]);
+    const anel = (p, v, t, cor) => `<div><div class="anel" style="--p:${p};--c:${cor}"><b>${v}</b></div><small>${t}</small></div>`;
+    const freq = pr.length ? Math.round(pr.filter(x => x.presente).length / pr.length * 100) : null;
+    const media = ns.length ? ns.reduce((s,x) => s + +x.nota, 0) / ns.length : null;
+    const total = rk.find(a => a.id === eu.id)?.total ?? 100;
+    meu.innerHTML = (pt[0] ? `<div class="alerta"><b>Só para você:</b> ${pt[0].valor} pontos em ${pt[0].data.split('-').reverse().join('/')}.<br>${esc(pt[0].motivo)}</div>` : '') +
+      `<h3>Seu desempenho</h3><div class="aneis">${anel(freq ?? 0, freq === null ? '–' : freq + '%', 'Frequência', 'var(--q)')}${anel(Math.max(0, Math.min(total, 100)), total, 'Comportamento', 'var(--b)')}${anel((media ?? 0) * 10, media === null ? '–' : media.toFixed(1), 'Média dos golpes', '#8b5cf6')}</div>`;
+  },
+  Atividades: (c, equipe) => mural(c, equipe, 'atividade'),
+  Avisos: (c, equipe) => mural(c, equipe, 'aviso'),
+  async Agenda(c, equipe) {
+    const [lista, cf, al] = await Promise.all([q(db.from('treinos').select().gte('data', hoje()).order('data').order('hora')), todos('confirmacoes'), alunos()]);
+    const dt = (x, o) => new Date(x + 'T12:00').toLocaleDateString('pt-BR', o);
+    const resposta = x => {
+      const r = cf.filter(y => y.treino_id === x.id);
+      if (!equipe) { const meu = r.find(y => y.aluno_id === eu.id)?.vai; return `<div class="vai"><button data-t="${x.id}" data-v="1" class="${meu === true ? 'p' : ''}">Vou</button><button data-t="${x.id}" data-v="0" class="${meu === false ? 'nao' : ''}">Não vou</button></div>`; }
+      const nomes = v => r.filter(y => y.vai === v).map(y => esc(al.find(a => a.id === y.aluno_id)?.nome)).filter(Boolean).join(', ');
+      return `<small><br><b>Vão (${r.filter(y => y.vai).length}):</b> ${nomes(true) || 'ninguém ainda'}<br><b>Não vão:</b> ${nomes(false) || '–'}</small>`;
+    };
+    c.innerHTML = (equipe ? `<h3>Marcar treino</h3><form id="f"><label>Dia<input type="date" id="td" min="${hoje()}" required></label><label>Hora<input type="time" id="th" required></label>
+      <input id="tl" placeholder="Local"><input id="tx" placeholder="Turma ou observação"><button class="p">Adicionar à agenda</button></form>` : '') + '<h3>Próximos treinos</h3>' +
+      (lista.map((x,i) => `<div class="treino${i ? '' : ' prox'}"><div class="dia"><b>${x.data.slice(8)}</b>${dt(x.data,{month:'short'})}</div><div><b>${dt(x.data,{weekday:'long'})}, ${x.hora.slice(0,5)}</b><br>${esc(x.local) || 'Local a definir'}<br><small>${esc(x.descricao)}</small>${resposta(x)}</div>${equipe ? `<button class="nao" data-x="${x.id}">Apagar</button>` : ''}</div>`).join('') || '<p>Nenhum treino marcado.</p>');
+    if (equipe) f.onsubmit = async e => { e.preventDefault(); await q(db.from('treinos').insert({data:td.value, hora:th.value, local:tl.value, descricao:tx.value})); abrir(aba); };
+    c.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (confirm('Apagar este treino?')) { await q(db.from('treinos').delete().eq('id', b.dataset.x)); abrir(aba); } });
+    c.querySelectorAll('[data-t]').forEach(b => b.onclick = async () => { await q(db.from('confirmacoes').upsert({treino_id:+b.dataset.t, aluno_id:eu.id, vai:b.dataset.v === '1'})); await abrir(aba); alert('Resposta enviada'); });
+  },
+  async Carteirinha(c) {
+    const [rk, pr, ns] = await Promise.all([q(db.rpc('ranking_comportamento')), q(db.from('presencas').select().eq('aluno_id', eu.id)), q(db.from('notas').select().eq('aluno_id', eu.id))]);
+    const media = ns.length ? ns.reduce((s,x) => s + +x.nota, 0) / ns.length : null;
+    c.innerHTML = `<div class="carteira"><small>PROJETO TÊNIS ORLÂNDIA</small>${avatar(eu,'foto')}<h2>${esc(eu.nome)}</h2><b>Nível ${media >= 8 ? 'Avançado' : media >= 5 ? 'Intermediário' : 'Iniciante'}</b>
+      <div><span><strong>${rk.find(a => a.id === eu.id)?.total ?? 100}</strong>pontos</span><span><strong>${pr.length ? Math.round(pr.filter(x => x.presente).length / pr.length * 100) + '%' : '–'}</strong>frequência</span><span><strong>${media === null ? '–' : media.toFixed(1)}</strong>média</span></div></div>
+      <button class="p grande" onclick="escolherFoto()">Trocar foto</button>`;
+  },
+  async Comportamento(c, equipe) {
+    const [rk, ps] = await Promise.all([q(db.rpc('ranking_comportamento')), q(db.from('pontos').select().order('id',{ascending:false}))]);
+    const nome = id => esc(rk.find(a => a.id === id)?.nome || '');
+    c.innerHTML = (equipe ? `<h3>Ajustar pontos</h3><form id="f"><select id="al">${rk.map(a => `<option value="${a.id}">${esc(a.nome)}</option>`).join('')}</select>
+      <select id="sinal"><option value="-1">Tirar pontos</option><option value="1">Dar pontos</option></select>
+      <input id="qt" type="number" min="1" max="100" value="10" required><div class="chips">${['Chegou atrasado','Conversou no treino','Faltou com respeito','Ajudou um colega','Ótima atitude'].map((t,i) => `<button type="button" data-m="${i < 3 ? -1 : 1}">${t}</button>`).join('')}</div>
+      <textarea id="mo" placeholder="Aviso para o aluno: por que tirou os pontos?"></textarea><button class="p">Salvar</button></form>` : '') +
+      '<h3>Ranking de comportamento</h3>' + (rk.map((a,i) => linha(`<span class="av">${i+1}</span><b>${esc(a.nome)}</b><div class="barra"><i style="width:${Math.max(0, Math.min(a.total, 100))}%"></i></div>`, `<b>${a.total} pts</b>`)).join('') || '<p>Nenhum aluno liberado ainda.</p>') +
+      `<h3>${equipe ? 'Histórico' : 'Meu histórico'}</h3>` + (ps.map(x => linha(`${equipe ? nome(x.aluno_id) + '<br>' : ''}${esc(x.motivo) || 'Sem anotação'}<br><small>${x.data.split('-').reverse().join('/')}</small>`,
+        `<span class="delta ${x.valor > 0 ? 'mais' : 'menos'}">${x.valor > 0 ? '+' : ''}${x.valor}</span>${equipe ? ` <button class="nao" data-x="${x.id}">Desfazer</button>` : ''}`)).join('') || '<p>Sem registros.</p>');
+    c.querySelectorAll('.chips [data-m]').forEach(b => b.onclick = () => { sinal.value = b.dataset.m; mo.value = b.textContent; });
+    if (equipe) f.onsubmit = async e => {
+      e.preventDefault();
+      if (!al.value) return;
+      if (sinal.value === '-1' && mo.value.trim().length < 3) return alert('Escreva o motivo para tirar pontos.');
+      await q(db.from('pontos').insert({aluno_id:al.value, valor:sinal.value * qt.value, motivo:mo.value.trim()})); abrir(aba);
+    };
+    c.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (confirm('Desfazer este registro?')) { await q(db.from('pontos').delete().eq('id', b.dataset.x)); abrir(aba); } });
+  },
+  async Partidas(c, equipe) {
+    const [al, ms] = await Promise.all([alunos(), q(db.from('partidas').select().order('id',{ascending:false}))]);
+    const nome = id => esc(al.find(a => a.id === id)?.nome || 'Ex-aluno');
+    const op = al.map(a => `<option value="${a.id}">${esc(a.nome)}</option>`).join('');
+    const rk = al.map(a => ({n:a.nome, v:ms.filter(m => m.vencedor === a.id).length, d:ms.filter(m => m.perdedor === a.id).length})).filter(x => x.v + x.d).sort((x,y) => y.v - x.v || x.d - y.d);
+    c.innerHTML = (equipe ? `<h3>Registrar partida</h3><form id="f"><label>Venceu<select id="pv">${op}</select></label><label>Perdeu<select id="pp">${op}</select></label><input id="pl" placeholder="Placar (ex.: 6x4)"><button class="p">Salvar partida</button></form>` : '') +
+      '<h3>Ranking de vitórias</h3>' + (rk.map((x,i) => linha(`<span class="av">${i+1}</span>${esc(x.n)}`, `${x.v} V · ${x.d} D`)).join('') || '<p>Nenhuma partida ainda.</p>') +
+      '<h3>Últimos jogos</h3>' + ms.slice(0,20).map(m => linha(`<b>${nome(m.vencedor)}</b> venceu ${nome(m.perdedor)}<br><small>${esc(m.placar)}</small>`, equipe ? `<button class="nao" data-x="${m.id}">Apagar</button>` : '')).join('');
+    if (equipe) f.onsubmit = async e => { e.preventDefault(); if (pv.value === pp.value) return alert('Escolha dois alunos diferentes.'); await q(db.from('partidas').insert({vencedor:pv.value, perdedor:pp.value, placar:pl.value})); abrir(aba); };
+    c.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (confirm('Apagar esta partida?')) { await q(db.from('partidas').delete().eq('id', b.dataset.x)); abrir(aba); } });
+  },
+  async Placar(c) {
+    let pts, games, hist = [];
+    const zera = () => { pts = [0,0]; games = [0,0]; hist = []; };
+    const txt = i => pts[0] >= 3 && pts[1] >= 3 ? (pts[i] > pts[1-i] ? 'AD' : '40') : [0,15,30,40][pts[i]];
+    const desenha = () => {
+      c.innerHTML = `<div class="placar">${[0,1].map(i => `<button data-j="${i}"><small>Jogador ${i+1}</small><b>${txt(i)}</b><span>Games: ${games[i]}</span></button>`).join('')}</div><p>Toque no jogador que fez o ponto.</p><button id="volta">Desfazer</button> <button id="novo">Zerar</button>`;
+      c.querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.j; hist.push([[...pts],[...games]]); pts[i]++;
+        if (pts[i] >= 4 && pts[i] - pts[1-i] >= 2) { games[i]++; pts = [0,0]; }
+        desenha();
+      });
+      volta.onclick = () => { if (hist.length) { [pts, games] = hist.pop(); desenha(); } };
+      novo.onclick = () => { zera(); desenha(); };
+    };
+    zera(); desenha();
+  },
+  async Turma(c) {
+    const [al, pr, ns, rk] = await Promise.all([alunos(), q(db.from('presencas').select().order('data',{ascending:false})), todos('notas'), q(db.rpc('ranking_comportamento'))]);
+    const lista = al.map(a => {
+      const p = pr.filter(x => x.aluno_id === a.id), n = ns.filter(x => x.aluno_id === a.id);
+      const freq = p.length ? Math.round(p.filter(x => x.presente).length / p.length * 100) : null, pts = rk.find(x => x.id === a.id)?.total ?? 100;
+      return {nome:a.nome, foto:a.foto, atencao:(freq !== null && freq < 75) || pts < 70, txt:`Frequência ${freq === null ? '–' : freq + '%'} · ${pts} pontos · Média ${n.length ? (n.reduce((s,x) => s + +x.nota, 0) / n.length).toFixed(1) : '–'}`};
+    }).sort((x,y) => y.atencao - x.atencao || x.nome.localeCompare(y.nome));
+    c.innerHTML = '<p class="info">“Atenção” marca frequência abaixo de 75% ou menos de 70 pontos.</p>' + (lista.map(x => linha(`${avatar(x)}<b>${esc(x.nome)}</b><span class="tags">${x.txt.split(' · ').map(t => `<em>${t}</em>`).join('')}</span>`, x.atencao ? '<span class="selo">Atenção</span>' : '')).join('') || '<p>Nenhum aluno ainda.</p>') + '<button class="p grande" id="copiar">Copiar relatório</button><button class="larga" id="baixar">Baixar planilha</button>';
+    baixar.onclick = () => {
+      const cel = s => '"' + String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeffAluno;Resumo\n' + lista.map(x => cel(x.nome) + ';' + cel(x.txt)).join('\n')], {type:'text/csv'})); a.download = 'turma.csv'; a.click();
+    };
+    copiar.onclick = async () => { try { await navigator.clipboard.writeText(lista.map(x => `${x.nome}: ${x.txt}`).join('\n')); alert('Relatório copiado'); } catch { alert('Não foi possível copiar.'); } };
+  },
+  async Sorteio(c) {
+    const al = await alunos();
+    c.innerHTML = '<p class="info">Marque quem veio hoje.</p>' + al.map(a => linha(esc(a.nome), `<input type="checkbox" checked value="${esc(a.nome)}" aria-label="${esc(a.nome)}">`)).join('') + '<button class="p grande" id="sortear">Sortear duplas</button><div id="res"></div>';
+    sortear.onclick = () => {
+      const v = [...c.querySelectorAll('input:checked')].map(x => x.value);
+      if (v.length < 2) return alert('Marque pelo menos 2 alunos.');
+      for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+      let out = '<h3>Duplas</h3>';
+      for (let i = 0; i < v.length; i += 2) out += linha(`<span class="av">${i/2+1}</span><b>${esc(v[i])}</b>${v[i+1] ? ' e <b>' + esc(v[i+1]) + '</b>' : ' (sem par)'}`);
+      res.innerHTML = out;
+    };
+  },
+  async 'Cronômetro'(c) {
+    c.innerHTML = '<label>Minutos do exercício<input type="number" id="min" min="1" max="90" value="5"></label><div class="tempo" id="tp">05:00</div><button class="p" id="ini">Iniciar</button> <button id="zer">Zerar</button>';
+    let resta = 300, fim = 0, t = null;
+    const mostra = () => tp.textContent = String(Math.floor(resta / 60)).padStart(2,'0') + ':' + String(resta % 60).padStart(2,'0');
+    const para = () => { clearInterval(t); t = null; ini.textContent = 'Iniciar'; };
+    const zera = () => { para(); resta = Math.max(1, +min.value || 5) * 60; mostra(); };
+    min.oninput = zera; zer.onclick = zera;
+    ini.onclick = () => {
+      if (t) return para();
+      if (!resta) zera();
+      fim = Date.now() + resta * 1000; ini.textContent = 'Pausar';
+      t = setInterval(() => {
+        if (!c.isConnected || aba !== 'Cronômetro') return clearInterval(t);
+        resta = Math.max(0, Math.round((fim - Date.now()) / 1000)); mostra();
+        if (!resta) { para(); navigator.vibrate?.([300,100,300]); alert('Tempo esgotado'); }
+      }, 250);
+    };
+  },
+  async Chamada(c) {
+    const al = await alunos();
+    if (!al.length) return c.innerHTML = '<p>Nenhum aluno liberado ainda.</p>';
+    c.innerHTML = `<input type="date" id="dia" class="larga" value="${hoje()}"><div class="resumo"><div><b id="np">0</b>presentes</div><div><b id="nf">0</b>faltas</div></div><button id="marcar" class="larga">Marcar todos presentes</button>` +
+      al.map(a => linha(`${avatar(a)}${esc(a.nome)}`, `<label class="marca"><input type="checkbox" data-al="${a.id}" checked aria-label="${esc(a.nome)}"><span></span></label>`)).join('') + '<button class="p grande" id="ok">Salvar chamada</button>';
+    const caixas = [...c.querySelectorAll('[data-al]')];
+    const conta = () => { const p = caixas.filter(x => x.checked).length; np.textContent = p; nf.textContent = caixas.length - p; };
+    const carrega = async () => {
+      if (!dia.value) return;
+      const ps = await q(db.from('presencas').select().eq('data', dia.value));
+      caixas.forEach(x => x.checked = ps.find(p => p.aluno_id === x.dataset.al)?.presente ?? true); conta();
+    };
+    caixas.forEach(x => x.onchange = conta);
+    marcar.onclick = () => { caixas.forEach(x => x.checked = true); conta(); };
+    dia.onchange = carrega; await carrega();
+    ok.onclick = async () => {
+      if (!dia.value) return alert('Escolha o dia.');
+      await q(db.from('presencas').upsert(caixas.map(x => ({aluno_id:x.dataset.al, data:dia.value, presente:x.checked}))));
+      alert('Chamada salva');
+    };
+  },
+  async 'Configurações'(c) {
+    c.innerHTML = `<h3>Foto de perfil</h3><div class="r"><span>${avatar(eu)}${esc(eu.nome)}</span><button class="p" onclick="escolherFoto()">Trocar foto</button>${eu.foto ? '<button class="nao" id="tira">Remover</button>' : ''}</div><button id="modo">Alternar modo claro ou escuro</button><h3>Alterar nome</h3><input id="nn" value="${esc(eu.nome)}"><button id="sn">Salvar nome</button>
+    <h3>Alterar senha</h3><input id="ns" type="password" placeholder="Nova senha (mínimo 8)"><button id="ss">Salvar senha</button><hr><button class="nao" onclick="sair()">Sair da conta</button>`;
+    if (eu.foto) tira.onclick = async () => { await q(db.rpc('salvar_foto', {img:null})); eu.foto = null; abrir(aba); };
+    modo.onclick = () => tema(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    sn.onclick = async () => {
+      const slug = nn.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');
+      await q(db.rpc('mudar_nome', {novo:nn.value.trim(), slug})); eu.nome = nn.value.trim(); alert('Nome alterado. Use o novo nome para entrar.');
+    };
+    ss.onclick = async () => { if (ns.value.length < 8) return alert('Use 8 caracteres ou mais.'); await q(db.auth.updateUser({password:ns.value})); ns.value = ''; alert('Senha alterada'); };
+  },
+  async 'Meu desempenho'(c) {
+    const [gs, ns, ps] = await Promise.all([todos('golpes','id'), q(db.from('notas').select().eq('aluno_id', eu.id)), q(db.from('presencas').select().eq('aluno_id', eu.id))]);
+    const nota = g => ns.find(n => n.golpe_id === g.id)?.nota, faltas = ps.filter(p => !p.presente).length;
+    c.innerHTML = `<div class="quadro">${radar(gs, nota)}</div><h3>Golpe por golpe</h3>` +
+      gs.map(g => linha(`<b>${esc(g.nome)}</b><div class="barra"><i style="width:${(nota(g) ?? 0) * 10}%"></i></div>`, `<b>${nota(g) ?? '–'}</b>`)).join('') +
+      `<div class="resumo"><div><b>${ps.length - faltas}</b>presenças</div><div><b>${faltas}</b>faltas</div></div>`;
+  },
+  async Professor(c) {
+    const al = await alunos();
+    if (!al.length) return c.innerHTML = '<p>Nenhum aluno liberado ainda.</p>';
+    c.innerHTML = `<select id="s">${al.map(a => `<option value="${a.id}">${esc(a.nome)}</option>`).join('')}</select><div id="d"></div>`;
+    const ficha = async () => {
+      const id = s.value;
+      const [gs, ns, ps] = await Promise.all([todos('golpes','id'), q(db.from('notas').select().eq('aluno_id', id)),
+        q(db.from('presencas').select().eq('aluno_id', id))]);
+      const notas = Object.fromEntries(ns.map(n => [n.golpe_id, n.nota]));
+      d.innerHTML = `<h3>Presença</h3><input type="date" id="dia" value="${hoje()}"> <button id="sim">Presente</button> <button id="nao">Faltou</button>
+      <p>Faltas: ${ps.filter(p => !p.presente).length} de ${ps.length} aulas</p>
+      <h3>Notas dos golpes</h3><div class="quadro" id="graf">${radar(gs, g => notas[g.id])}</div>${gs.map(g => `<div class="r"><span><b>${esc(g.nome)}</b></span><b class="valor">${notas[g.id] ?? '–'}</b><input type="range" min="0" max="10" step="0.5" data-g="${g.id}" value="${notas[g.id] ?? 0}" aria-label="Nota de ${esc(g.nome)}"></div>`).join('')}`;
+      const marcar = async presente => { await q(db.from('presencas').upsert({aluno_id:id, data:dia.value, presente})); alert('Presença salva'); ficha(); };
+      sim.onclick = () => marcar(true); nao.onclick = () => marcar(false);
+      d.querySelectorAll('[data-g]').forEach(i => {
+        i.oninput = () => { notas[i.dataset.g] = +i.value; i.previousElementSibling.textContent = i.value; graf.innerHTML = radar(gs, g => notas[g.id]); };
+        i.onchange = async () => { await q(db.from('notas').upsert({aluno_id:id, golpe_id:+i.dataset.g, nota:+i.value})); alert('Nota salva: ' + i.value); };
+      });
+    };
+    s.onchange = ficha; await ficha();
+  },
+  async Admin(c) {
+    const ps = await todos('perfis','nome');
+    const pedidos = ps.filter(p => !p.ativo && !p.analisado), outros = ps.filter(p => p.ativo || p.analisado);
+    const papeis = atual => ['aluno','professor','admin'].map(x => `<option ${x===atual?'selected':''}>${x}</option>`).join('');
+    c.innerHTML = `<div class="resumo">${[['aluno','alunos'],['professor','professores']].map(([k,t]) => `<div><b>${ps.filter(p => p.ativo && p.papel === k).length}</b>${t}</div>`).join('')}<div><b>${pedidos.length}</b>pedidos</div></div><h3>Pedidos de acesso (${pedidos.length})</h3>` +
+      (pedidos.map(p => `<div class="pedido"><b>${esc(p.nome)}</b><br><select id="n${p.id}">${papeis('aluno')}</select>
+        <button class="p" data-ok="${p.id}">Liberar</button> <button class="nao" data-no="${p.id}">Negar</button></div>`).join('') || '<p>Nenhum pedido agora.</p>') +
+      '<h3>Pessoas</h3>' + outros.map(p => linha(`${avatar(p)}${esc(p.nome)}`, p.id === eu.id ? 'você' :
+        `<button data-s="${p.id}">Nova senha</button> <select data-id="${p.id}">${papeis(p.papel)}</select> <button data-a="${p.id}" data-v="${!p.ativo}">${p.ativo ? 'Bloquear' : 'Liberar'}</button> ${p.foto ? `<button data-f="${p.id}">Tirar foto</button> ` : ''}<button class="nao" data-del="${p.id}" data-n="${esc(p.nome)}">Excluir</button>`)).join('');
+    const mudar = async (id, v) => { await q(db.from('perfis').update(v).eq('id', id)); abrir('Admin'); };
+    c.querySelectorAll('[data-ok]').forEach(x => x.onclick = () => mudar(x.dataset.ok, {ativo:true, analisado:true, papel:document.getElementById('n'+x.dataset.ok).value}));
+    c.querySelectorAll('[data-no]').forEach(x => x.onclick = async () => {
+      if (!confirm('Negar e apagar este pedido?')) return;
+      await q(db.rpc('negar_pedido', {uid:x.dataset.no})); abrir('Admin');
+    });
+    c.querySelectorAll('[data-f]').forEach(x => x.onclick = () => mudar(x.dataset.f, {foto:null}));
+    c.querySelectorAll('[data-del]').forEach(x => x.onclick = async () => {
+      if (!confirm(`Excluir ${x.dataset.n}? Notas, presenças e pontos serão apagados. Não dá para desfazer.`)) return;
+      await q(db.rpc('excluir_usuario', {uid:x.dataset.del})); await abrir('Admin'); alert('Cadastro excluído');
+    });
+    c.querySelectorAll('[data-s]').forEach(x => x.onclick = () => {
+      x.outerHTML = `<input id="v${x.dataset.s}" placeholder="Nova senha"><button id="k${x.dataset.s}">Salvar</button>`;
+      const id = x.dataset.s;
+      document.getElementById('k'+id).onclick = async () => { await q(db.rpc('redefinir_senha', {uid:id, senha:document.getElementById('v'+id).value})); alert('Senha redefinida'); abrir('Admin'); };
+    });
+    c.querySelectorAll('[data-id]').forEach(x => x.onchange = () => mudar(x.dataset.id, {papel:x.value}));
+    c.querySelectorAll('[data-a]').forEach(x => x.onclick = () => mudar(x.dataset.a, {ativo: x.dataset.v === 'true', analisado:true}));
+  }
+};
+iniciar();
+</script></body></html>
